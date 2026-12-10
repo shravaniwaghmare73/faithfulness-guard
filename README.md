@@ -56,6 +56,10 @@ The NLI models are [`cross-encoder/nli-deberta-v3-small`](https://huggingface.co
 
 ## Use it
 
+The quickest way to reproduce the evaluation is [`notebooks/eval_colab.ipynb`](notebooks/eval_colab.ipynb) on a free Colab T4: Run all, about 10 minutes.
+
+Locally:
+
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
