@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "faithfulness-guard"
+version = "0.1.0"
+description = "Sentence-level hallucination detection for RAG answers with NLI over retrieved evidence, and recall-guaranteed thresholds"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Shravani Waghmare" }]
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "scikit-learn>=1.4",
+  "torch>=2.1",
+  "transformers>=4.40",
+  "sentencepiece>=0.1.99",
+  "protobuf>=4",
+  "datasets>=2.19",
+  "matplotlib>=3.8",
+  "google-genai>=1.0",
+  "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.4"]
+
+[project.scripts]
+fguard = "fguard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501", "B905", "SIM108"]
