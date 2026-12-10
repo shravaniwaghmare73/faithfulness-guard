@@ -81,14 +81,15 @@ def cmd_judge(a):
 
 
 def cmd_report(a):
-    from .report import conformal_table, judge_comparison, load_results, plot, table, task_table
+    from .report import conformal_table, judge_comparison, load_results, plot, table, task_auroc_table, task_table
 
     reps = load_results()
     if not reps:
         raise SystemExit("no results yet: run `fguard eval-all` first")
-    best = max(reps, key=lambda r: r["response"]["auroc"])
+    best = max(reps, key=lambda r: r["sentence"]["auroc"])  # the guard acts on sentences
     parts = [f"## Detectors ({reps[0]['test']['responses']} test responses, {reps[0]['test']['hallucinated_responses']} hallucinated)\n", table(reps),
-             f"\n## {best['name']} by task\n", task_table(best),
+             "\n## Response-level AUROC by task\n", task_auroc_table(reps),
+             f"\n## {best['name']} (best sentence-level detector) by task\n", task_table(best),
              f"\n## {best['name']}: conformal recall guarantee (sentence level)\n", conformal_table(best)]  # fmt: skip
     jp = Path("results/judge.json")
     if jp.exists():
@@ -115,8 +116,8 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
 
     def common(s):
-        s.add_argument("--n-calib", type=int, default=600)
-        s.add_argument("--n-test", type=int, default=900)
+        s.add_argument("--n-calib", type=int, default=300)
+        s.add_argument("--n-test", type=int, default=450)
         s.add_argument("--seed", type=int, default=13)
         s.add_argument("--k", type=int, default=3, help="evidence windows per sentence")
         s.add_argument("--batch-size", type=int, default=16)

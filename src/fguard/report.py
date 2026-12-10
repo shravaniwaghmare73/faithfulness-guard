@@ -32,6 +32,15 @@ def table(reps: list[dict]) -> str:
     return "\n".join(lines)
 
 
+def task_auroc_table(reps: list[dict]) -> str:
+    tasks = list(reps[0]["by_task"])
+    lines = ["| Detector | " + " | ".join(f"{t} ({reps[0]['by_task'][t]['hallucinated']}/{reps[0]['by_task'][t]['responses']} hallucinated)" for t in tasks) + " |",
+             "|---|" + "---|" * len(tasks)]  # fmt: skip
+    for r in reps:
+        lines.append(f"| {r['name']} | " + " | ".join(f"{r['by_task'][t]['auroc']:.3f}" for t in tasks) + " |")
+    return "\n".join(lines)
+
+
 def task_table(r: dict) -> str:
     lines = ["| Task | Responses | Hallucinated | AUROC | F1 | Precision | Recall |", "|---|---|---|---|---|---|---|"]
     for t, v in r["by_task"].items():
